@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>University Tech Fest 2025</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <!-- Fixed Navigation Bar -->
+    <header class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <h1>Tech Fest 2025</h1>
+            </div>
+            <nav class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#events">Events</a>
+                <a href="#gallery">Gallery</a>
+                <a href="#register">Register</a>
+                <a href="#contact">Contact</a>
+            </nav>
+            <div class="login-box">
+                <form id="login-form">
+                    <input type="text" name="username" placeholder="Username" required>
+                    <input type="password" name="password" placeholder="Password" required>
+                    <button type="submit">Login</button>
+                </form>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Banner Section -->
+        <section id="home" class="banner">
+            <div class="banner-content">
+                <h2>Welcome to University Tech Fest 2025</h2>
+                <p>Innovate. Create. Inspire.</p>
+                <a href="#register" class="cta-button">Register Now</a>
+            </div>
+        </section>
+
+        <!-- Introduction Section -->
+        <section class="introduction">
+            <div class="container">
+                <h2>About Tech Fest</h2>
+                <p>The University Tech Fest is an annual celebration of technology, innovation, and creativity. Join us for three days of exciting competitions, workshops, and networking opportunities with industry leaders.</p>
+                <p>This year's theme is "Sustainable Technology for a Better Future". We'll explore how technology can address global challenges and create positive impact.</p>
+            </div>
+        </section>
+
+        <!-- Image Gallery -->
+        <section id="gallery" class="gallery">
+            <div class="container">
+                <h2>Gallery</h2>
+                <div class="gallery-grid">
+                    <div class="gallery-item">
+                        <img src="assets/tech1.jpg" alt="Tech Fest 2022 - Robotics Competition">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="assets/tech2.jpg" alt="Tech Fest 2022 - Coding Challenge">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="assets/tech3.jpg" alt="Tech Fest 2022 - Guest Speaker">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="assets/tech4.jpg" alt="Tech Fest 2022 - Award Ceremony">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Registration Form -->
+        <section id="register" class="registration">
+            <div class="container">
+                <h2>Registration Form</h2>
+                <p>Complete the form below to register for Tech Fest 2025</p>
+                
+                <!-- Progress Bar -->
+                <div class="progress-container">
+                    <label for="form-progress">Form Completion:</label>
+                    <progress id="form-progress" value="0" max="100">0%</progress>
+                    <span id="progress-text">0%</span>
+                </div>
+
+                <form id="registration-form" action="/serverlogic" method="post" enctype="multipart/form-data">
+                    <!-- Personal Information Fieldset -->
+                    <fieldset class="form-group">
+                        <legend>Personal Information</legend>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="first-name">First Name *</label>
+                                <input type="text" id="first-name" name="first-name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="last-name">Last Name *</label>
+                                <input type="text" id="last-name" name="last-name" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">Phone Number *</label>
+                            <input type="tel" id="phone" name="phone" pattern="[0-9]{10}" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="dob">Date of Birth</label>
+                            <input type="date" id="dob" name="dob">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="website">Personal Website/Portfolio</label>
+                            <input type="url" id="website" name="website">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="search">Search Interests</label>
+                            <input type="search" id="search" name="search">
+                        </div>
+                    </fieldset>
+
+                    <!-- Event Selection Fieldset -->
+                    <fieldset class="form-group">
+                        <legend>Event Participation</legend>
+                        
+                        <div class="form-group">
+                            <label>Registration Type *</label>
+                            <div class="radio-group">
+                                <input type="radio" id="student" name="registration-type" value="student" required>
+                                <label for="student">Student</label>
+                                
+                                <input type="radio" id="professional" name="registration-type" value="professional">
+                                <label for="professional">Professional</label>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="event-category">Select Event Category *</label>
+                            <select id="event-category" name="event-category" required>
+                                <option value="">Choose a category</option>
+                                <option value="coding">Coding Competition</option>
+                                <option value="robotics">Robotics Challenge</option>
+                                <option value="ai">AI & Machine Learning</option>
+                                <option value="webdev">Web Development</option>
+                                <option value="cybersecurity">Cybersecurity</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Areas of Interest (Select at least 2)</label>
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="interest-ai" name="interests" value="ai">
+                                <label for="interest-ai">Artificial Intelligence</label>
+                                
+                                <input type="checkbox" id="interest-web" name="interests" value="web">
+                                <label for="interest-web">Web Development</label>
+                                
+                                <input type="checkbox" id="interest-mobile" name="interests" value="mobile">
+                                <label for="interest-mobile">Mobile App Development</label>
+                                
+                                <input type="checkbox" id="interest-data" name="interests" value="data">
+                                <label for="interest-data">Data Science</label>
+                                
+                                <input type="checkbox" id="interest-iot" name="interests" value="iot">
+                                <label for="interest-iot">Internet of Things</label>
+                                
+                                <input type="checkbox" id="interest-blockchain" name="interests" value="blockchain">
+                                <label for="interest-blockchain">Blockchain</label>
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <!-- Additional Information Fieldset -->
+                    <fieldset class="form-group">
+                        <legend>Additional Information</legend>
+                        
+                        <div class="form-group">
+                            <label for="experience">Previous Experience (if any)</label>
+                            <textarea id="experience" name="experience" rows="4"></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="photo">Upload Photo</label>
+                            <input type="file" id="photo" name="photo" accept="image/*">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="team-size">Team Size (if applicable)</label>
+                            <input type="number" id="team-size" name="team-size" min="1" max="10">
+                        </div>
+                    </fieldset>
+
+                    <!-- Form Actions -->
+                    <div class="form-actions">
+                        <input type="reset" value="Reset Form">
+                        <input type="submit" value="Register Now">
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- Interactive Calculators Section -->
+        <section class="calculators">
+            <div class="container">
+                <h2>Interactive Tools</h2>
+                
+                <!-- BMI Calculator (Plain JavaScript) -->
+                <div class="calculator" id="bmi-calculator">
+                    <h3>BMI Calculator</h3>
+                    <div class="calculator-form">
+                        <div class="form-group">
+                            <label for="weight">Weight (kg)</label>
+                            <input type="number" id="weight" min="1" step="0.1">
+                        </div>
+                        <div class="form-group">
+                            <label for="height">Height (cm)</label>
+                            <input type="number" id="height" min="1" step="0.1">
+                        </div>
+                        <button id="calculate-bmi">Calculate BMI</button>
+                        <div class="result" id="bmi-result"></div>
+                    </div>
+                </div>
+                
+                <!-- Currency Converter (jQuery) -->
+                <div class="calculator" id="currency-converter">
+                    <h3>Currency Converter</h3>
+                    <div class="calculator-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="amount">Amount</label>
+                                <input type="number" id="amount" min="0" step="0.01" value="1">
+                            </div>
+                            <div class="form-group">
+                                <label for="from-currency">From</label>
+                                <select id="from-currency">
+                                    <option value="USD">USD</option>
+                                    <option value="EUR">EUR</option>
+                                    <option value="GBP">GBP</option>
+                                    <option value="INR" selected>INR</option>
+                                    <option value="JPY">JPY</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="to-currency">To</label>
+                                <select id="to-currency">
+                                    <option value="USD" selected>USD</option>
+                                    <option value="EUR">EUR</option>
+                                    <option value="GBP">GBP</option>
+                                    <option value="INR">INR</option>
+                                    <option value="JPY">JPY</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="result" id="conversion-result"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 University Tech Fest. All rights reserved.</p>
+            <p>Contact: techfest@university.edu | Phone: +1 (555) 123-4567</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Files -->
+    <script src="script.js"></script>
+</body>
+</html>
